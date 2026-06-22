@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro & Lista de Tarefas</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/javascript/script.js" defer></script>
+</head>
+<body>
+
+  <header style="text-align: center; margin-bottom: 10px;">
+    <h1 style="font-size: 28px;">Contador Pomodoro</h1>
+    <p class="subtitle" style="margin-bottom: 0;">Gerencie seu tempo e foco em um só lugar</p>
+  </header>
+
+  <div class="dashboard-layout">
+    <section class="container">
+      <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">🌙</button>
+      
+      <h1 id="pomodoro-modo-titulo">Sessão: Produtividade</h1>
+      <p class="subtitle">Configure seu tempo</p>
+
+      <div class="cronometro-section">
+        <label for="intervalo">Me avise a cada:</label>
+        <select id="intervalo">
+          <option value="1">1 minuto</option>
+          <option value="5">5 minutos</option>
+          <option value="10">10 minutos</option>
+          <option value="15">15 minutos</option>
+          <option value="20">20 minutos</option>
+          <option value="30">30 minutos</option>
+          <option value="60">1 hora</option>
+          <option value="120">2 horas</option>
+        </select>
+        <button id="btn-cronometro" onclick="toggleCronometro()">Iniciar Cronômetro</button>
+        <button id="btn-pausarcronometro" onclick="togglePausarCronometro()">Pausar Cronômetro</button>
+        <p id="status-tempo">Cronômetro parado.</p>
+      </div>
+
+      <div class="timer-box" id="timer">00:00</div>
+
+      <div class="options-grid">
+        <button class="btn-option" onclick="addTimer(1)">+ 1 min</button>
+        <button class="btn-option" onclick="addTimer(5)">+ 5 min</button>
+        <button class="btn-option" onclick="addTimer(10)">+ 10 min</button>
+        <button class="btn-option" onclick="addTimer(15)">+ 15 min</button>
+        <button class="btn-option" onclick="addTimer(20)">+ 20 min</button>
+        <button class="btn-option" onclick="addTimer(30)">+ 30 min</button>
+      </div>
+
+      <div class="ciclos-wrapper">
+        <div class="ciclo-item">Produtividade: <span id="count-produtividade">0</span></div>
+        <div class="ciclo-item">Descanso: <span id="count-descanso">0</span></div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h1>Lista de Tarefas</h1>
+      <p class="subtitle">Adicione suas tarefas!</p>
+
+      <div class="tarefas-input-group">
+        <input type="text" id="inputTarefa" placeholder="Digite sua tarefa">
+        <button onclick="adicionarTarefa()">+</button>
+      </div>
+
+      <p id="mensagem"></p>
+      <ul id="listaTarefas"></ul>
+      
+      <button id="btnLimpar" onclick="limparLista()" class="botao_lista" style="display: none;">Limpar Tarefas</button>
+    </section>
+  </div>
+
+  <div class="musica-trigger-container">
+    <label class="musica-box-toggle">
+        <input type="checkbox" id="musicaToggleCheck" class="musica-checkbox" onchange="toggleCardMusica()">
+        <span>Que tal uma música?</span>
+    </label>
+  </div>
+
+  <section class="cardMusica" id="cardMusicaContainer">
+    <h2>Que tal uma Música?</h2>
+    <p class="subtitle" style="color: #b3b3b3;">Selecione uma playlist para focar nos estudos</p>
+    
+    <div class="grid-playlists">
+      <div class="card-spotify active-playlist" onclick="selecionarPlaylist(0)">
+        <div class="capa-substituta">📚</div>
+        <div class="card-info"><h3>Lofi Focus</h3></div>
+      </div>
+      <div class="card-spotify" onclick="selecionarPlaylist(1)">
+        <div class="capa-substituta">☕</div>
+        <div class="card-info"><h3>Jazz Café</h3></div>
+      </div>
+      <div class="card-spotify" onclick="selecionarPlaylist(2)">
+        <div class="capa-substituta">🍃</div>
+        <div class="card-info"><h3>Ambient Nature</h3></div>
+      </div>
+      <div class="card-spotify" onclick="selecionarPlaylist(3)">
+        <div class="capa-substituta">🎼</div>
+        <div class="card-info"><h3>Piano Clássico</h3></div>
+      </div>
+      <div class="card-spotify" onclick="selecionarPlaylist(4)">
+        <div class="capa-substituta">🌌</div>
+        <div class="card-info"><h3>Synthwave Focus</h3></div>
+      </div>
+      <div class="card-spotify" onclick="selecionarPlaylist(5)">
+        <div class="capa-substituta">🧬</div>
+        <div class="card-info"><h3>Deep Focus</h3></div>
+      </div>
+    </div>
+
+    <div class="player-controls-global">
+        <div class="player-track-info">
+            <p id="current-track-title">Lofi Focus</p>
+            <p id="current-track-type">Playlist de Foco</p>
+        </div>
+        <div class="player-buttons-group">
+            <button class="btn-player-control" onclick="playlistAnterior()">⏮</button>
+            <button class="btn-player-control btn-main-play" id="btn-play-musica" onclick="togglePlayMusica()">▶</button>
+            <button class="btn-player-control" onclick="proximaPlaylist()">⏭</button>
+        </div>
+        <div class="player-volume-group">
+            <span>🔊</span>
+            <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="50" oninput="ajustarVolume(this.value)">
+        </div>
+    </div>
+  </section>
+
+</body>
+</html>
+

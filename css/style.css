@@ -1,0 +1,451 @@
+:root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-color: #f8fafc;
+    --subtitle-color: #94a3b8;
+    --btn-bg: #334155;
+    --btn-hover: #475569;
+    --bottle-border: #64748b;
+    --water-grad: linear-gradient(180deg, #7dd3fc 0%, #0284c7 100%);
+}
+
+[data-theme="light"] {
+    --bg-color: #f1f5f9;
+    --card-bg: #ffffff;
+    --text-color: #0f172a;
+    --subtitle-color: #64748b;
+    --btn-bg: #e2e8f0;
+    --btn-hover: #cbd5e1;
+    --bottle-border: #94a3b8;
+    --water-grad: linear-gradient(180deg, #38bdf8 0%, #0369a1 100%);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    transition: background-color 0.3s, color 0.3s;
+    position: relative;
+}
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: repeat(2, 350px);
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.container {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    position: relative;
+    transition: background-color 0.3s;
+    box-sizing: border-box;
+}
+
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+h1 {
+    font-size: 26px;
+    margin: 10px 0 5px 0;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    color: var(--subtitle-color);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.cronometro-section {
+    background: rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+[data-theme="light"] .cronometro-section {
+    background: rgba(0, 0, 0, 0.03);
+}
+
+.cronometro-section label {
+    font-size: 14px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.cronometro-section select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: var(--btn-bg);
+    color: var(--text-color);
+    border: none;
+    font-weight: 600;
+    margin-bottom: 10px;
+    outline: none;
+}
+
+#btn-cronometro {
+    width: 100%;
+    background-color: #22c55e;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-bottom: 10px;
+}
+
+#btn-pausarcronometro {
+    width: 100%;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#btn-cronometro:hover { background-color: #16a34a; }
+#btn-pausarcronometro:hover { background-color: #2563eb; }
+#btn-cronometro.ativo { background-color: #ef4444; }
+#btn-cronometro.ativo:hover { background-color: #dc2626; }
+
+#status-tempo {
+    font-size: 13px;
+    color: var(--subtitle-color);
+    margin: 8px 0 0 0;
+    text-align: center;
+}
+
+.timer-box {
+    font-size: 42px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #f43f5e;
+    margin-bottom: 20px;
+    background: rgba(244, 63, 94, 0.1);
+    padding: 5px;
+    border-radius: 12px;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.btn-option {
+    background-color: var(--btn-bg);
+    border: none;
+    color: var(--text-color);
+    padding: 12px 5px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.btn-option:hover { background-color: var(--btn-hover); }
+
+/* Contador de Ciclos */
+.ciclos-wrapper {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-around;
+    background: rgba(0, 0, 0, 0.15);
+    padding: 10px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+[data-theme="light"] .ciclos-wrapper {
+    background: rgba(0, 0, 0, 0.05);
+}
+.ciclo-item span {
+    color: #f43f5e;
+    font-size: 16px;
+    margin-left: 4px;
+}
+
+/* Lista de Tarefas */
+.tarefas-input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.tarefas-input-group input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background-color: var(--btn-bg);
+    color: var(--text-color);
+    outline: none;
+    font-weight: 500;
+}
+
+.tarefas-input-group input::placeholder {
+    color: var(--subtitle-color);
+    opacity: 0.7;
+}
+
+.tarefas-input-group button {
+    background-color: #16a34a;
+    color: white;
+    border: none;
+    padding: 0 15px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.tarefas-input-group button:hover { background-color: #0369a1; }
+.btn-lista { padding: 5px 10px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; margin-left: 5px;}
+.btn-remover { background-color: #ff4d4d; color: white; }
+.btn-editar { background-color: #0284c7; color: white; }
+
+#listaTarefas {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0 0 0;
+    text-align: left;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+#listaTarefas li {
+    background: rgba(0, 0, 0, 0.1);
+    padding: 10px 15px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-size: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+[data-theme="light"] #listaTarefas li { background: rgba(0, 0, 0, 0.03); }
+
+.botao_lista {
+    width: 100%;
+    background-color: var(--btn-bg);
+    color: var(--text-color);
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.botao_lista:hover { background-color: var(--btn-hover); }
+#mensagem { font-size: 13px; color: #eab308; margin: 5px 0; }
+#listaTarefas::-webkit-scrollbar { width: 6px; }
+#listaTarefas::-webkit-scrollbar-track { background-color: transparent; }
+#listaTarefas::-webkit-scrollbar-thumb { background-color: var(--subtitle-color); border-radius:10px; }
+
+/* Gatilho de Música Inferior Esquerdo */
+.musica-trigger-container {
+    width: 725px;
+    margin-top: 15px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.musica-box-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+    user-select: none;
+}
+
+.musica-checkbox {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #1DB954;
+}
+
+/* Card de Músicas Retangular Inteiro */
+.cardMusica {
+    background-color: #121212;
+    color: #ffffff;
+    padding: 25px;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    width: 725px;
+    box-sizing: border-box;
+    display: none; /* Controlado via JS */
+}
+
+.cardMusica h2 {
+    color: #1DB954;
+    font-size: 22px;
+    margin: 0 0 5px 0;
+}
+
+.grid-playlists {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.card-spotify {
+    background: #181818;
+    border-radius: 8px;
+    padding: 10px;
+    transition: all .3s ease;
+    cursor: pointer;
+    border: 2px solid transparent;
+    text-align: center;
+}
+
+.card-spotify:hover {
+    background: #282828;
+}
+
+.card-spotify.active-playlist {
+    border-color: #1DB954;
+    background: #202020;
+}
+
+.card-spotify .capa-substituta {
+    width: 100%;
+    aspect-ratio: 1/1;
+    background: linear-gradient(135deg, #282828 0%, #121212 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.card-info h3 {
+    font-size: 12px;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Controles Globais do Player */
+.player-controls-global {
+    margin-top: 25px;
+    background: #181818;
+    padding: 15px 20px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.player-track-info {
+    flex: 1;
+    min-width: 150px;
+}
+.player-track-info #current-track-title {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0;
+}
+.player-track-info #current-track-type {
+    font-size: 11px;
+    color: #b3b3b3;
+    margin: 2px 0 0 0;
+}
+
+.player-buttons-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-player-control {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 18px;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.1s;
+}
+.btn-player-control:hover { color: #1DB954; }
+.btn-player-control:active { transform: scale(0.95); }
+.btn-player-control.btn-main-play {
+    font-size: 28px;
+}
+
+.player-volume-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 120px;
+}
+.player-volume-group span { font-size: 14px; }
+.volume-slider {
+    width: 80px;
+    accent-color: #1DB954;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+        width: 100%;
+        max-width: 350px;
+    }
+    .musica-trigger-container, .cardMusica {
+        width: 100%;
+        max-width: 350px;
+    }
+    .grid-playlists {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+
